@@ -1,80 +1,537 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart Guide
+description: Learn Yazi basics in under 2 minutes - navigation, file operations, and essential keybindings
 ---
 
-## Get started in three steps
+This guide will get you up and running with Yazi in under 2 minutes. Let's learn the essential operations!
 
-Get your documentation site running locally and make your first customization.
+## Launching Yazi
 
-### Step 1: Set up your local environment
+Open your terminal and run:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+```bash
+yazi
+```
+
+Yazi opens in your current directory. You'll see a three-column layout:
+- **Left column**: Parent directory
+- **Center column**: Current directory (your files)
+- **Right column**: Preview of selected file
+
+<Info>
+  **Tip**: Launch Yazi in a specific directory: `yazi /path/to/directory`
+</Info>
+
+## Basic Navigation
+
+Yazi uses Vim-like keybindings for navigation:
+
+<Steps>
+  <Step title="Move Between Files">
+    <CodeGroup>
+    ```bash Up/Down
+    j  # Move down (next file)
+    k  # Move up (previous file)
+    ```
+
+    ```bash Arrow Keys
+    ↓  # Move down
+    ↑  # Move up
+    ```
+    </CodeGroup>
+
+    The selected file is highlighted. The preview updates automatically.
+  </Step>
+
+  <Step title="Enter/Exit Directories">
+    <CodeGroup>
+    ```bash Left/Right
+    l  # Enter directory (go deeper)
+    h  # Exit directory (go to parent)
+    ```
+
+    ```bash Arrow Keys
+    →  # Enter directory
+    ←  # Exit to parent
+    ```
+    </CodeGroup>
+
+    Navigate your file tree naturally - right to go deeper, left to go back.
+  </Step>
+
+  <Step title="Jump Around">
+    ```bash
+    gg     # Go to top of file list
+    G      # Go to bottom of file list
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    Ctrl-u # Move up half page
+    Ctrl-d # Move down half page
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    Ctrl-b # Move up full page
+    Ctrl-f # Move down full page
+    ```
+  </Step>
+</Steps>
 
-### Step 2: Deploy your changes
+## Opening Files
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+There are multiple ways to open files:
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+<Tabs>
+  <Tab title="Default Application">
+    Open with the default system application:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash
+    Enter  # Open the selected file
+    o      # Alternative: open file
+    ```
 
-### Step 3: Go live
+    Yazi detects the file type and opens it with the appropriate application.
+  </Tab>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Tab title="Interactive Selection">
+    Choose which application to use:
 
-## Next steps
+    ```bash
+    O           # Open with application picker
+    Shift-Enter # Alternative: interactive open
+    ```
 
-Now that you have your docs running, explore these key features:
+    A menu appears showing available applications for the file type.
+  </Tab>
+</Tabs>
+
+## File Operations
+
+Perform common file operations with simple keybindings:
 
 <CardGroup cols={2}>
+  <Card title="Copy Files" icon="copy">
+    ```bash
+    # Yank (copy)
+    y  # Copy selected file(s)
+    p  # Paste in current directory
+    P  # Paste (force overwrite)
+    ```
+  </Card>
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+  <Card title="Cut/Move Files" icon="scissors">
+    ```bash
+    # Cut
+    x  # Cut selected file(s)
+    p  # Paste (moves files)
+    ```
+  </Card>
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+  <Card title="Delete Files" icon="trash">
+    ```bash
+    # Delete
+    d  # Move to trash
+    D  # Permanently delete (careful!)
+    ```
+  </Card>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Create Files" icon="plus">
+    ```bash
+    # Create
+    a  # Create file/directory
+       # End name with / for directory
+    ```
+  </Card>
 </CardGroup>
 
+## Selection
+
+Select multiple files for batch operations:
+
+<Tabs>
+  <Tab title="Toggle Selection">
+    ```bash
+    Space  # Toggle current file selection
+           # Automatically moves to next file
+    ```
+
+    The selected files are highlighted. Repeat to select multiple files.
+  </Tab>
+
+  <Tab title="Visual Mode">
+    ```bash
+    v      # Enter visual mode (selection mode)
+    j/k    # Extend selection up/down
+    Esc    # Exit visual mode
+    ```
+
+    Similar to Vim's visual mode - move the cursor to extend selection.
+  </Tab>
+
+  <Tab title="Select All">
+    ```bash
+    Ctrl-a # Select all files
+    Ctrl-r # Invert selection
+    Esc    # Clear selection
+    ```
+  </Tab>
+</Tabs>
+
+## Search & Filter
+
+Quickly find files:
+
+<CodeGroup>
+```bash Find in Current Directory
+/       # Find files by name (forward)
+?       # Find files by name (backward)
+n       # Jump to next match
+N       # Jump to previous match
+```
+
+```bash Filter Files
+f       # Filter files in current directory
+        # Only show matching files
+Esc     # Clear filter
+```
+
+```bash Search with External Tools
+s       # Search by filename (fd)
+S       # Search by content (ripgrep)
+z       # Jump with fzf
+Z       # Jump with zoxide
+```
+</CodeGroup>
+
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  The external search tools (fd, ripgrep, fzf, zoxide) require separate installation. See [Installation](installation) for optional dependencies.
 </Note>
+
+## Working with Tabs
+
+Yazi supports multiple tabs for working with different directories:
+
+<Steps>
+  <Step title="Create & Switch Tabs">
+    ```bash
+    t t    # Create new tab in current directory
+    1-9    # Switch to tab 1-9
+    [      # Switch to previous tab
+    ]      # Switch to next tab
+    ```
+  </Step>
+
+  <Step title="Manage Tabs">
+    ```bash
+    t r      # Rename current tab
+    {        # Swap with previous tab
+    }        # Swap with next tab
+    Ctrl-c   # Close current tab
+    ```
+  </Step>
+</Steps>
+
+## Preview & Scrolling
+
+The right panel shows a preview of the selected file:
+
+```bash
+J    # Scroll preview down (5 lines)
+K    # Scroll preview up (5 lines)
+
+Tab  # Spot mode (detailed preview)
+     # Press Tab again to close
+```
+
+**Preview supports**:
+- Text files with syntax highlighting
+- Images (in supported terminals)
+- Videos (thumbnail)
+- PDFs, archives, and more
+
+## Additional Operations
+
+<AccordionGroup>
+  <Accordion title="Rename Files" icon="pen-to-square">
+    ```bash
+    r    # Rename file (cursor before extension)
+    ```
+
+    - Opens an input prompt with the current filename
+    - Cursor is positioned before the file extension
+    - Type the new name and press Enter
+    - For multiple files: select them first, then press `r` for bulk rename
+  </Accordion>
+
+  <Accordion title="Copy Path Information" icon="clipboard">
+    ```bash
+    c c  # Copy file path
+    c d  # Copy directory path
+    c f  # Copy filename
+    c n  # Copy filename without extension
+    ```
+
+    Useful for pasting file paths into other applications.
+  </Accordion>
+
+  <Accordion title="Hidden Files" icon="eye-slash">
+    ```bash
+    .    # Toggle hidden files visibility
+    ```
+
+    Show or hide files starting with `.` (dot files).
+  </Accordion>
+
+  <Accordion title="Sorting" icon="arrow-down-a-z">
+    ```bash
+    , m  # Sort by modified time
+    , M  # Sort by modified time (reverse)
+    , a  # Sort alphabetically
+    , A  # Sort alphabetically (reverse)
+    , s  # Sort by size
+    , n  # Sort naturally
+    ```
+
+    Change how files are ordered in the list.
+  </Accordion>
+
+  <Accordion title="Shell Integration" icon="terminal">
+    ```bash
+    ;    # Run shell command
+    :    # Run shell command (wait for completion)
+    ```
+
+    Execute commands in your current directory:
+    ```bash
+    ; git status        # Quick command
+    : make install      # Wait for completion
+    ```
+  </Accordion>
+
+  <Accordion title="Symlinks" icon="link">
+    ```bash
+    -       # Create symlink (absolute path)
+    _       # Create symlink (relative path)
+    Ctrl--  # Create hardlink
+    g f     # Follow symlink to target
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Help & Exit
+
+<CodeGroup>
+```bash Get Help
+~      # Open help menu
+F1     # Alternative: open help
+
+# In help menu:
+j/k    # Navigate
+f      # Filter help items
+Esc    # Close help
+```
+
+```bash Exit Yazi
+q      # Quit Yazi
+Q      # Quit without saving last directory
+Ctrl-c # Close current tab (quit if last tab)
+```
+</CodeGroup>
+
+## Quick Reference Card
+
+Here's a handy reference for the most common operations:
+
+<CardGroup cols={3}>
+  <Card title="Navigation" icon="arrows-up-down-left-right">
+    - `j/k` - Up/Down
+    - `h/l` - Parent/Enter
+    - `gg/G` - Top/Bottom
+  </Card>
+
+  <Card title="Files" icon="file">
+    - `Enter` - Open
+    - `a` - Create
+    - `r` - Rename
+    - `d` - Delete
+  </Card>
+
+  <Card title="Selection" icon="check-square">
+    - `Space` - Toggle
+    - `v` - Visual mode
+    - `Ctrl-a` - Select all
+  </Card>
+
+  <Card title="Copy/Paste" icon="clipboard">
+    - `y` - Yank (copy)
+    - `x` - Cut
+    - `p` - Paste
+  </Card>
+
+  <Card title="Search" icon="magnifying-glass">
+    - `/` - Find
+    - `f` - Filter
+    - `s/S` - Search
+  </Card>
+
+  <Card title="System" icon="gear">
+    - `;` - Shell
+    - `~` - Help
+    - `q` - Quit
+  </Card>
+</CardGroup>
+
+## Example Workflow
+
+Let's walk through a complete example:
+
+<Steps>
+  <Step title="Launch and Navigate">
+    ```bash
+    yazi ~/Documents
+    ```
+    Opens Yazi in your Documents folder.
+  </Step>
+
+  <Step title="Find a File">
+    ```bash
+    /report
+    ```
+    Type to find files containing "report". Press `n` to cycle through matches.
+  </Step>
+
+  <Step title="Select Multiple Files">
+    ```bash
+    Space    # Select first file
+    j        # Move down
+    Space    # Select second file
+    ```
+    Or use visual mode: `v` then move with `j/k`.
+  </Step>
+
+  <Step title="Copy to Another Directory">
+    ```bash
+    y         # Yank (copy) selected files
+    h         # Go to parent directory
+    l         # Enter a different directory
+    p         # Paste files
+    ```
+  </Step>
+
+  <Step title="Done!">
+    ```bash
+    q         # Quit Yazi
+    ```
+  </Step>
+</Steps>
+
+## Tips for Productivity
+
+<AccordionGroup>
+  <Accordion title="Use Visual Mode for Quick Selection" icon="check-double">
+    Instead of pressing Space multiple times:
+    
+    1. Press `v` to enter visual mode
+    2. Use `j/k` to extend selection
+    3. Perform operation (y, x, d, etc.)
+    4. Press `Esc` to exit visual mode
+
+    Much faster for selecting ranges of files!
+  </Accordion>
+
+  <Accordion title="Jump with Go Commands" icon="rocket">
+    Quick navigation shortcuts:
+    
+    ```bash
+    g h    # Go to home directory (~)
+    g c    # Go to ~/.config
+    g d    # Go to ~/Downloads
+    ```
+
+    Add your own in the configuration!
+  </Accordion>
+
+  <Accordion title="Monitor Task Progress" icon="list-check">
+    ```bash
+    w      # Open task manager
+    ```
+
+    When copying large files or running operations:
+    - Press `w` to see task progress
+    - `x` to cancel a task
+    - `Enter` to inspect details
+  </Accordion>
+
+  <Accordion title="Integrate with Your Shell" icon="terminal">
+    Use shell commands without leaving Yazi:
+    
+    ```bash
+    ; git add .               # Quick git commands
+    : npm install             # Wait for completion
+    ```
+
+    The current directory is automatically set.
+  </Accordion>
+</AccordionGroup>
+
+## Common Questions
+
+<AccordionGroup>
+  <Accordion title="How do I open files in my terminal editor?" icon="keyboard">
+    Yazi respects your `$EDITOR` environment variable. Set it in your shell config:
+
+    ```bash
+    export EDITOR=nvim    # or vim, nano, etc.
+    ```
+
+    Then text files will open in your preferred editor when you press Enter.
+  </Accordion>
+
+  <Accordion title="Can I change the keybindings?" icon="key">
+    Yes! All keybindings are customizable. See the [Configuration](configuration/overview) guide.
+
+    The default keymap is located at:
+    ```
+    ~/.config/yazi/keymap.toml
+    ```
+  </Accordion>
+
+  <Accordion title="How do I see image previews?" icon="image">
+    Image preview support depends on your terminal. Yazi has built-in support for:
+    
+    - kitty (Kitty graphics protocol)
+    - iTerm2 (Inline images protocol)  
+    - WezTerm (Inline images protocol)
+    - foot, Windows Terminal (Sixel)
+
+    For other terminals, install Überzug++ or Chafa. See [Image Preview](features/image-preview) for setup.
+  </Accordion>
+
+  <Accordion title="What if I make a mistake?" icon="rotate-left">
+    - Deleted files go to trash by default (press `d`)
+    - Use `Y` or `X` to cancel a yank/cut operation
+    - Press `Esc` to cancel selection or exit modes
+    - Press `Ctrl-c` to cancel ongoing operations
+
+    To permanently delete (skip trash), press `D` (capital D).
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+Now that you know the basics, explore these topics:
+
+<CardGroup cols={2}>
+  <Card title="Configuration" icon="sliders" href="configuration/overview">
+    Customize colors, behavior, and keybindings
+  </Card>
+  <Card title="Full Keybindings" icon="keyboard" href="usage/keybindings">
+    Complete reference of all keyboard shortcuts
+  </Card>
+  <Card title="Plugin System" icon="puzzle-piece" href="plugins/overview">
+    Extend Yazi with Lua plugins
+  </Card>
+  <Card title="Image Preview Setup" icon="image" href="features/image-preview">
+    Configure image previews for your terminal
+  </Card>
+</CardGroup>
+
+<Check>
+  **You're ready to use Yazi!** Press `~` anytime in Yazi to see the help menu with all available commands.
+</Check>
