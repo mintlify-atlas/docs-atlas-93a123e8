@@ -1,0 +1,135 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Yazi",
+  "projectDescription": "Blazing fast terminal file manager written in Rust, based on async I/O.",
+  "theme": "aspen",
+  "primaryColor": "#F59E0B",
+  "lightColor": "#FCD34D",
+  "darkColor": "#D97706",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Usage",
+            "pages": [
+              "usage/navigation",
+              "usage/file-operations",
+              "usage/selection",
+              "usage/tabs",
+              "usage/search",
+              "usage/keybindings"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/yazi",
+              "configuration/keymap",
+              "configuration/theme",
+              "configuration/vfs",
+              "configuration/openers"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/image-preview",
+              "features/async-tasks",
+              "features/virtual-filesystem",
+              "features/dds",
+              "features/package-manager"
+            ]
+          },
+          {
+            "group": "Plugins",
+            "pages": [
+              "plugins/overview",
+              "plugins/creating-plugins",
+              "plugins/ui-plugins",
+              "plugins/functional-plugins",
+              "plugins/previewers",
+              "plugins/fetchers"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI Reference",
+        "groups": [
+          {
+            "group": "Commands",
+            "pages": [
+              "cli/yazi",
+              "cli/ya",
+              "cli/emit",
+              "cli/pub-sub",
+              "cli/package"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Plugin API",
+        "groups": [
+          {
+            "group": "API Reference",
+            "pages": [
+              "api/overview",
+              "api/globals",
+              "api/fs",
+              "api/ui",
+              "api/cx",
+              "api/ya",
+              "api/ps"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Full asynchronous I/O support with multi-threaded CPU task distribution",
+    "Built-in image preview support for multiple terminal protocols (Kitty, iTerm2, Sixel)",
+    "Concurrent Lua-based plugin system for UI customization and functional extensions",
+    "Virtual filesystem (VFS) for remote file management and custom search engines",
+    "Data Distribution Service (DDS) for cross-instance communication and state persistence",
+    "Built-in package manager for installing and managing plugins and themes",
+    "Advanced async task scheduling with real-time progress updates and cancellation",
+    "Vim-like keybindings and interface components",
+    "Multi-tab support with cross-directory selection",
+    "Built-in code highlighting and image decoding with pre-loading",
+    "Integration with ripgrep, fd, fzf, and zoxide",
+    "Customizable theme system and layouts"
+  ],
+  "publicApiSurface": [
+    "yazi - Main file manager binary",
+    "ya - CLI utility for commands: emit, emit-to, pkg, pub, pub-to, sub",
+    "ya pkg add - Install plugin/theme packages",
+    "ya pkg delete - Remove packages",
+    "ya pkg install - Install all packages from package.toml",
+    "ya pkg list - List installed packages",
+    "ya pkg upgrade - Upgrade packages",
+    "ya emit <command> - Send command to current instance",
+    "ya emit-to <id> <command> - Send command to specific instance",
+    "ya pub <kind> - Publish message to current instance",
+    "ya pub-to <id> <kind> - Publish message to specific instance",
+    "ya sub <kinds> - Subscribe to messages from instances",
+    "Lua Plugin API: fs.* - Filesystem operations",
+    "Lua Plugin API: ui.* - UI components and rendering",
+    "Lua Plugin API: cx.* - Context access (tabs, active file, etc)",
+    "Lua Plugin API: ya.* - Core Yazi APIs",
+    "Lua Plugin API: ps.* - Publish/subscribe messaging",
+    "Configuration files: yazi.toml, keymap.toml, theme.toml, vfs.toml"
+  ]
+}
